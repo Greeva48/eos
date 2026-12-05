@@ -55,7 +55,10 @@ def main() -> int:
                 if "_RESET),boot:" not in text:
                     continue
                 booted = True
-                text = text[text.rfind("(", 0, text.index("_RESET),boot:")) :]
+                start = text.rfind("(", 0, text.index("_RESET),boot:"))
+                if start == -1:
+                    start = 0
+                text = text[start:]
             stamp = time.monotonic() - t0
             lines.append((stamp, text))
             print(f"[{stamp:7.3f}s] {text}", flush=True)
